@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>App privada</h1>
+
+  <form method="POST" action="/guardar">
+    <input type="text" name="mensaje" placeholder="Escribe un mensaje" required />
+    <button type="submit">Guardar</button>
+  </form>
+
+  <h2>Mensajes</h2>
+  <ul id="mensajes"></ul>
+
+  <a href="/logout">Cerrar sesión</a>
+
+  <script src="/script.js"></script>
+</body>
+</html>

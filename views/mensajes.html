@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mensajes</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <div style="margin-bottom:20px;">
+    <strong>Usuario:</strong>
+    <span id="email"></span>
+    |
+    <a href="/logout">Cerrar sesión</a>
+  </div>
+
+  <h1>Mensajes guardados</h1>
+
+  <ul id="lista"></ul>
+
+  <br>
+  <a href="/">Volver al formulario</a>
+
+  <script>
+    // Email usuario
+    fetch("/api/usuario")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("email").textContent = data.email;
+      });
+
+    // Mensajes
+    function cargarMensajes() {
+      fetch("/api/mensajes")
+        .then(res => res.json())
+        .then(data => {
+          const lista = document.getElementById("lista");
+          lista.innerHTML = "";
+          data.forEach(m => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+              ${m.mensaje}
+              <button onclick="borrar('${m._id}')">Eliminar</button>
+            `;
+            lista.appendChild(li);
+          });
+        });
+    }
+
+    function borrar(id) {
+      fetch("/mensajes/" + id, { method: "DELETE" })
+        .then(() => cargarMensajes());
+    }
+
+    cargarMensajes();
+  </script>
+
+</body>
+</html>

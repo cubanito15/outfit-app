@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario MongoDB</title>
+</head>
+<body>
+
+  <h1>Guardar mensaje</h1>
+
+  <form id="formulario">
+    <input
+      type="text"
+      id="message"
+      placeholder="Escribe un mensaje"
+      required
+    >
+    <button type="submit">Guardar</button>
+  </form>
+
+  <hr>
+
+  <h2>Mensajes guardados</h2>
+  <button onclick="cargarMensajes()">Ver mensajes</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    const form = document.getElementById("formulario");
+    const lista = document.getElementById("lista");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const message = document.getElementById("message").value;
+
+      const response = await fetch("http://localhost:3000/api/form", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: "Usuario web",
+          email: "web@local.com",
+          message: message
+        })
+      });
+
+      const data = await response.json();
+      alert(data.message);
+      form.reset();
+    });
+
+    async function cargarMensajes() {
+      lista.innerHTML = "";
+
+      const response = await fetch("http://localhost:3000/api/form");
+      const mensajes = await response.json();
+
+      mensajes.forEach(m => {
+        const li = document.createElement("li");
+        li.textContent = m.message;
+        lista.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>

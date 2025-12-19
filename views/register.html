@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Registro</h1>
+
+  <form method="POST" action="/register">
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="password" name="password" placeholder="Contraseña" required />
+    <button type="submit">Crear cuenta</button>
+  </form>
+
+  <p id="error"></p>
+
+  <p>
+    ¿Ya tienes cuenta?
+    <a href="/login">Login</a>
+  </p>
+
+  <script src="/script.js"></script>
+</body>
+</html>
